@@ -1,0 +1,146 @@
+/* Ajustes do LEVEL & NINJA sobre o SB Admin 2 */
+
+/* ---------- Azul da tela de login em todo o sistema ---------- */
+:root {
+    --ln-navy: #0d1f66;
+    --ln-navy-deep: #0a1650;
+    --ln-blue: #11307f;
+    --ln-blue-hover: #0b2465;
+    --ln-blue-soft: #4a62d8;
+    --ln-tint: #eef1ff;
+}
+
+a { color: var(--ln-blue); }
+a:hover { color: var(--ln-navy-deep); }
+
+.text-primary { color: var(--ln-blue) !important; }
+.bg-primary { background-color: var(--ln-blue) !important; }
+.border-left-primary { border-left-color: var(--ln-blue) !important; }
+.bg-gradient-primary {
+    background-color: var(--ln-navy);
+    background-image: linear-gradient(160deg, var(--ln-navy) 0%, var(--ln-navy-deep) 100%);
+}
+
+.btn-primary { background-color: var(--ln-blue); border-color: var(--ln-blue); }
+.btn-primary:hover, .btn-primary:focus,
+.btn-primary:not(:disabled):not(.disabled):active { background-color: var(--ln-blue-hover); border-color: var(--ln-blue-hover); }
+.btn-primary:focus { box-shadow: 0 0 0 .2rem rgba(17, 48, 127, .35); }
+.btn-outline-primary { color: var(--ln-blue); border-color: var(--ln-blue); }
+.btn-outline-primary:hover, .btn-outline-primary:focus,
+.btn-outline-primary:not(:disabled):not(.disabled):active { background-color: var(--ln-blue); border-color: var(--ln-blue); color: #fff; }
+.badge-primary { background-color: var(--ln-blue); }
+.nav-pills .nav-link.active, .nav-pills .show > .nav-link { background-color: var(--ln-blue); }
+.page-item.active .page-link { background-color: var(--ln-blue); border-color: var(--ln-blue); }
+.form-control:focus, .custom-select:focus {
+    border-color: var(--ln-blue-soft);
+    box-shadow: 0 0 0 .2rem rgba(74, 98, 216, .25);
+}
+.custom-control-input:checked ~ .custom-control-label::before { background-color: var(--ln-blue); border-color: var(--ln-blue); }
+.custom-control-input:focus ~ .custom-control-label::before { box-shadow: 0 0 0 .2rem rgba(74, 98, 216, .25); }
+.btn-link { color: var(--ln-blue); }
+
+/* Menu lateral com a logo LEVEL */
+.sidebar .sidebar-brand { height: 5rem; }
+.sidebar .sidebar-brand-icon { margin-right: .25rem; }
+.sidebar-logo { width: 2.6rem; height: auto; display: block; }
+.sidebar.toggled .sidebar-logo { width: 2.2rem; }
+
+.item-cover {
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.25rem;
+    color: #fff;
+}
+.item-cover strong { font-size: 2.5rem; opacity: .85; }
+.item-cover span { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
+
+/* Barra de ação da seleção de itens para empréstimo */
+.barra-selecao {
+    position: fixed;
+    left: 50%;
+    bottom: 1.5rem;
+    transform: translateX(-50%);
+    z-index: 1040;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: .75rem 1.25rem;
+    background: var(--ln-blue);
+    color: #fff;
+    border-radius: .5rem;
+}
+.barra-selecao.d-none { display: none !important; }
+
+/* Foto do item (detalhe) */
+.item-foto {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Cards da lista de coleções (clicáveis) */
+.card-colecao { transition: transform .15s ease, box-shadow .15s ease; }
+.card-colecao:hover { transform: translateY(-3px); box-shadow: 0 .5rem 1.5rem rgba(58, 59, 69, .25) !important; }
+.card-colecao a:hover { text-decoration: none; }
+
+/* ---------- Lista horizontal de itens ---------- */
+.item-lista { overflow: hidden; }
+.item-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: .8rem 1.1rem;
+    border-bottom: 1px solid #e3e6f0;
+    transition: background-color .12s ease;
+}
+.item-row:last-child { border-bottom: 0; }
+.item-row > * + * { margin-left: 1rem; }
+.item-row:hover { background: var(--ln-tint); }
+.item-row-selecionado { background: var(--ln-tint); box-shadow: inset 4px 0 0 var(--ln-blue); }
+
+.item-row-check { flex: 0 0 1.6rem; min-height: 1.5rem; }
+.item-row-check .custom-control { padding-left: 0; min-height: 1.5rem; }
+.item-row-check .custom-control-label { display: block; width: 1.5rem; height: 1.5rem; cursor: pointer; }
+.item-row-check .custom-control-label::before,
+.item-row-check .custom-control-label::after { width: 1.5rem; height: 1.5rem; top: 0; left: 0; }
+
+.item-row-thumb { flex: 0 0 64px; width: 64px; height: 64px; border-radius: .4rem; overflow: hidden; display: block; }
+.item-row-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.item-row-inicial {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 1.8rem; font-weight: 800;
+}
+
+.item-row-info { flex: 1 1 auto; min-width: 0; }
+.item-row-titulo { display: flex; align-items: center; flex-wrap: wrap; }
+.item-row-titulo .badge { margin-left: .6rem; }
+.item-row-titulo a { font-size: 1.05rem; }
+.item-row-titulo a:hover { color: var(--ln-blue); text-decoration: none; }
+.item-row-meta { font-size: .8rem; color: #858796; margin-top: .1rem; }
+.item-row-desc {
+    font-size: .85rem; color: #5a5c69; margin-top: .15rem;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.item-row-acoes { flex: 0 0 auto; display: flex; }
+.item-row-acoes > * + * { margin-left: .4rem; }
+
+@media (max-width: 991.98px) {
+    .item-row { flex-wrap: wrap; }
+    .item-row-info { flex-basis: calc(100% - 6rem); }
+    .item-row-acoes { flex-basis: 100%; justify-content: flex-end; margin-left: 0; margin-top: .6rem; }
+}
+
+/* ---------- Relatório mensal ---------- */
+.grafico-dias { display: flex; align-items: flex-end; overflow-x: auto; padding-bottom: .25rem; }
+.grafico-dia { flex: 1 0 18px; display: flex; flex-direction: column; align-items: center; margin: 0 1px; }
+.grafico-barras { height: 180px; width: 100%; display: flex; align-items: flex-end; justify-content: center; border-bottom: 1px solid #e3e6f0; }
+.grafico-dia small { font-size: .65rem; color: #858796; margin-top: .25rem; }
+.barra { display: block; width: 42%; margin: 0 1px; border-radius: 3px 3px 0 0; }
+.barra.saida, .legenda-barra.saida { background: var(--ln-blue); }
+.barra.devolucao, .legenda-barra.devolucao { background: #1cc88a; }
+.legenda-barra { display: inline-block; width: .7rem; height: .7rem; border-radius: 2px; margin-right: .25rem; vertical-align: middle; }

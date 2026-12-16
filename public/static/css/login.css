@@ -1,0 +1,255 @@
+/* Tela de login do LEVEL & NINJA (layout dividido: marca | formulário) */
+:root {
+    --ln-navy: #0d1f66;
+    --ln-navy-deep: #0a1650;
+    --ln-blue: #11307f;
+    --ln-blue-soft: #4a62d8;
+    --ln-bg: #f3f5ff;
+    --ln-border: #c9d0ee;
+    --ln-muted: #7b82a8;
+}
+
+html, body { height: 100%; }
+body.login-page {
+    margin: 0;
+    font-family: "Nunito", -apple-system, "Segoe UI", sans-serif;
+    color: var(--ln-navy-deep);
+    background: var(--ln-bg);
+}
+
+.login-split { display: flex; min-height: 100vh; }
+
+/* ---------- Lado esquerdo (marca) ---------- */
+.login-brand {
+    position: relative;
+    flex: 0 0 48%;
+    overflow: hidden;
+    color: #fff;
+    background: linear-gradient(160deg, var(--ln-navy) 0%, var(--ln-navy-deep) 100%);
+}
+.login-brand::before,
+.login-brand::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+.login-brand::before {   /* mancha clara no topo esquerdo */
+    width: 70%; padding-bottom: 70%;
+    top: -35%; left: -20%;
+    background: rgba(74, 98, 216, .45);
+}
+.login-brand::after {    /* mancha escura no topo direito */
+    width: 45%; padding-bottom: 45%;
+    top: -12%; right: -8%;
+    background: rgba(5, 14, 70, .55);
+}
+
+.brand-content {
+    position: relative;
+    z-index: 2;
+    padding: 9vh 8% 0;
+}
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 1.6rem;
+}
+.brand-logo .logo-cubes {
+    width: 6rem;
+    width: clamp(4rem, 8vw, 7rem);
+    height: auto;
+    flex: 0 0 auto;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .3));
+}
+.brand-logo .logo-divider {
+    width: 2px;
+    align-self: stretch;
+    background: rgba(255, 255, 255, .55);
+}
+.brand-logo .logo-text {
+    margin: 0;
+    font-weight: 900;
+    font-size: clamp(2.2rem, 4.4vw, 4rem);
+    line-height: .95;
+    letter-spacing: .01em;
+}
+.brand-tagline {
+    max-width: 22rem;
+    margin: 2.2rem 0 0 1rem;
+    font-size: clamp(1rem, 1.5vw, 1.4rem);
+    font-weight: 300;
+    line-height: 1.35;
+    text-align: center;
+    color: #dfe5ff;
+}
+
+/* Ilustração feita só com ícones/SVG */
+.brand-art {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 52%;
+    z-index: 1;
+}
+.brand-art .art-bg {
+    position: absolute;
+    left: -10%; right: 10%; bottom: -25%;
+    height: 85%;
+    border-radius: 50%;
+    background: rgba(74, 98, 216, .25);
+}
+.brand-art i, .brand-art svg { position: absolute; }
+.art-film     { left: 9%;  top: 14%; font-size: clamp(3rem, 6vw, 5.5rem); color: #4a62d8; transform: rotate(-14deg); }
+.art-disc     { left: 38%; top: 6%;  font-size: clamp(3rem, 5.5vw, 5rem); color: #3a52c4; }
+.art-pad-top  { left: 66%; top: 2%;  font-size: clamp(3rem, 6vw, 5.5rem); color: #5b72e6; transform: rotate(12deg); }
+.art-phones   { left: 62%; top: 34%; font-size: clamp(5rem, 11vw, 10rem); color: #4a62d8; }
+.art-pad-main { z-index: 2; left: 40%; top: 64%; font-size: clamp(3.5rem, 7vw, 6.5rem); color: #3b52c8; transform: rotate(-6deg); }
+.art-laptop   { left: 14%; bottom: 8%; width: 36%; }
+.art-books    { left: 3%;  bottom: 3%; width: 26%; }
+.art-spark    { color: #5b72e6; font-size: 1.6rem; }
+.art-spark.s1 { left: 80%; top: 14%; }
+.art-spark.s2 { left: 27%; top: 34%; font-size: 1.9rem; }
+
+/* ---------- Lado direito (formulário) ---------- */
+.login-form-side {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    overflow: hidden;
+}
+.login-form-side::before,
+.login-form-side::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(160, 178, 245, .45);
+    pointer-events: none;
+}
+.login-form-side::before { width: 22rem; height: 22rem; top: -9rem; right: -6rem; }
+.login-form-side::after  { width: 18rem; height: 18rem; bottom: -8rem; right: -5rem; background: rgba(160, 178, 245, .35); }
+
+.login-card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 34rem;
+    padding: 3rem 3rem 2.4rem;
+    background: #fff;
+    border-radius: 26px;
+    box-shadow: 0 18px 50px rgba(30, 50, 140, .12);
+}
+.login-card h1 {
+    margin: 0 0 1.8rem;
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: var(--ln-navy-deep);
+}
+.login-card label.campo-label {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin-bottom: .55rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--ln-navy-deep);
+}
+.login-card label.campo-label i { font-size: 1.15rem; width: 1.4rem; text-align: center; }
+
+.campo { margin-bottom: 1.4rem; }
+.campo-wrap { position: relative; }
+.campo-wrap input.form-control {
+    height: 3.5rem;
+    padding: 0 1.2rem;
+    font-size: 1.05rem;
+    color: var(--ln-navy-deep);
+    background: #fff;
+    border: 1.5px solid var(--ln-border);
+    border-radius: 14px;
+    box-shadow: none;
+}
+.campo-wrap input.form-control::placeholder { color: var(--ln-muted); opacity: 1; }
+.campo-wrap input.form-control:focus {
+    border-color: var(--ln-blue-soft);
+    box-shadow: 0 0 0 4px rgba(74, 98, 216, .15);
+}
+.campo-wrap input.form-control.is-invalid { border-color: #e74a3b; background-image: none; }
+.campo-wrap .senha-input { padding-right: 3.4rem; }
+.toggle-senha {
+    position: absolute;
+    top: 50%; right: .6rem;
+    transform: translateY(-50%);
+    width: 2.6rem; height: 2.6rem;
+    border: 0; background: transparent;
+    color: var(--ln-navy-deep);
+    font-size: 1.15rem;
+    cursor: pointer;
+}
+.campo .erro { display: block; margin: .4rem .3rem 0; font-size: .85rem; color: #e74a3b; }
+
+.linha-opcoes {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin: 1.2rem 0 1.5rem;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+.link-esqueceu { font-size: 1.05rem; font-weight: 600; color: var(--ln-blue); text-decoration: underline; }
+.link-esqueceu:hover { color: var(--ln-navy-deep); }
+
+.btn-entrar {
+    display: block;
+    width: 100%;
+    height: 3.6rem;
+    border: 0;
+    border-radius: 999px;
+    background: var(--ln-blue);
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background .15s ease, transform .15s ease;
+}
+.btn-entrar:hover { background: #0b2465; transform: translateY(-1px); }
+
+.login-card .alert { border-radius: 12px; font-size: .95rem; }
+
+/* Marca compacta (só aparece no celular/tablet) */
+.brand-mobile { display: none; }
+
+@media (max-width: 991.98px) {
+    .login-brand { display: none; }
+    .login-form-side { flex-direction: column; background: linear-gradient(160deg, var(--ln-navy), var(--ln-navy-deep)); }
+    .login-form-side::before, .login-form-side::after { display: none; }
+    .brand-mobile {
+        display: flex; align-items: center; gap: .9rem;
+        margin-bottom: 1.5rem; color: #fff;
+        font-weight: 900; font-size: 1.6rem;
+    }
+    .brand-mobile img { width: 2.8rem; height: auto; }
+    .login-card { padding: 2rem 1.6rem; }
+    .login-card h1 { font-size: 1.7rem; }
+}
+
+/* Borda ondulada entre os dois lados */
+.brand-wave {
+    position: absolute;
+    top: 0; right: -1px;
+    height: 100%; width: 6rem;
+    z-index: 3;
+    fill: var(--ln-bg);
+}
+
+/* Link "Cadastre-se" abaixo do botão Entrar */
+.texto-cadastro {
+    margin: 1.3rem 0 0;
+    text-align: center;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ln-navy-deep);
+}
+.texto-cadastro a { color: var(--ln-blue); text-decoration: underline; font-weight: 800; }
+.texto-cadastro a:hover { color: var(--ln-navy-deep); }
