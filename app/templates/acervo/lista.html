@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% from 'shared/item_linha.html' import item_linha, form_excluir_item with context %}
+{% block title %}Acervo · LEVEL &amp; NINJA{% endblock %}
+{% block content %}
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <div>
+        <h1 class="h3 mb-0 text-gray-800">Acervo</h1>
+        <p class="mb-0 text-gray-600">Pesquise e visualize os itens cadastrados nas coleções.</p>
+    </div>
+    {% if pode('cadastrar_item') %}
+    <a class="btn btn-primary shadow-sm" href="{{ url_for('cadastrar_item') }}">
+        <i class="fas fa-plus fa-sm text-white-50"></i> Cadastrar item
+    </a>
+    {% endif %}
+</div>
+
+<div class="card shadow mb-4">
+    <div class="card-body">
+        <form method="get" class="form-row align-items-center">
+            <div class="col-md-6 mb-2 mb-md-0">
+                <input class="form-control" name="q" value="{{ termo }}" placeholder="Buscar por nome, categoria, tipo ou SKU...">
+            </div>
+            <div class="col-md-4 mb-2 mb-md-0">
+                <select name="colecao" class="custom-select">
+                    <option value="">Todas as coleções</option>
+                    {% for c in colecoes %}
+                        <option value="{{ c.id }}" {% if colecao_id == c.id %}selected{% endif %}>{{ c.nome }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button class="btn btn-dark btn-block"><i class="fas fa-search fa-sm"></i> Pesquisar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<ul class="nav nav-pills mb-4">
+    <li class="nav-item"><a class="nav-link {% if not colecao_id %}active{% endif %}" href="{{ url_for('acervo') }}">Todos</a></li>
+    {% for c in colecoes %}
+        <li class="nav-item"><a class="nav-link {% if colecao_id == c.id %}active{% endif %}" href="{{ url_for('acervo', colecao=c.id) }}">{{ c.nome }}</a></li>
+    {% endfor %}
+</ul>
+
+<form id="form-emprestimo" method="get" action="{{ url_for('novo_emprestimo') }}">
+
+{% if itens %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <small class="text-gray-600">{{ itens|length }} item(ns) encontrado(s). Marque os que deseja emprestar.</small>
+    <button type="button" class="btn btn-sm btn-outline-primary" id="btn-selecionar-todos">
+        <i class="fas fa-check-double fa-sm"></i> Selecionar todos os disponíveis
+    </button>
+</div>
+{% endif %}
+
+{% if itens %}
+<div class="card shadow mb-4 item-lista">
+    {% for item in itens %}
+        {{ item_linha(item, selecionavel=True) }}
+    {% endfor %}
+</div>
+{% else %}
+<div class="card shadow">
+    <div class="card-body text-center py-5">
+        <i class="fas fa-boxes fa-3x text-gray-300 mb-3"></i>
+        <h5 class="text-gray-800">Nenhum item encontrado</h5>
+        <p class="text-gray-600 mb-0">Tente outra busca ou cadastre um novo item.</p>
+    </div>
+</div>
+{% endif %}
+
+<!-- Barra de ação: aparece quando há itens marcados -->
+<div id="barra-selecao" class="barra-selecao shadow-lg d-none">
+    <span><strong id="contador-selecao">0</strong> item(ns) selecionado(s)</span>
+    <div>
+        <button type="button" class="btn btn-sm btn-light" id="btn-limpar-selecao">Limpar</button>
+        <button type="submit" class="btn btn-sm btn-success">
+            <i class="fas fa-exchange-alt fa-sm"></i> {{ 'Pré-cadastrar empréstimo' if current_user.eh_voluntario else 'Registrar empréstimo' }}
+        </button>
+    </div>
+</div>
+
+</form>
+
+{{ form_excluir_item() }}
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/selecao_emprestimo.js') }}"></script>
+<script src="{{ url_for('static', filename='js/excluir_item.js') }}"></script>
+{% endblock %}

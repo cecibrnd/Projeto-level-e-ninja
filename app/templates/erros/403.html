@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Acesso negado · LEVEL &amp; NINJA{% endblock %}
+{% block content %}
+<div class="text-center py-5">
+    <div class="error mx-auto" data-text="403">403</div>
+    <p class="lead text-gray-800 mb-1">Acesso negado</p>
+    <p class="text-gray-600">Você não tem permissão para fazer isso com o seu nível de acesso
+        ({{ current_user.nome_nivel }}).</p>
+    <a href="{{ url_for('dashboard') }}">&larr; Voltar ao dashboard</a>
+</div>
+{% endblock %}

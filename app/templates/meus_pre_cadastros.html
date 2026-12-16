@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Meus pré-cadastros · LEVEL &amp; NINJA{% endblock %}
+{% block content %}
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <div>
+        <h1 class="h3 mb-0 text-gray-800">Meus pré-cadastros</h1>
+        <p class="mb-0 text-gray-600">Acompanhe se um professor ou bolsista já validou os seus pedidos de empréstimo.</p>
+    </div>
+    <a class="btn btn-primary shadow-sm" href="{{ url_for('acervo') }}"><i class="fas fa-plus fa-sm text-white-50"></i> Novo pedido</a>
+</div>
+
+<div class="card shadow mb-4">
+    <div class="card-body">
+        {% if registros %}
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover mb-0">
+                <thead><tr><th>Item</th><th>Quem vai pegar</th><th>Retirada</th><th>Devolução</th><th>Enviado em</th><th>Situação</th></tr></thead>
+                <tbody>
+                {% for pre in registros %}
+                <tr>
+                    <td><strong>{{ pre.item.nome }}</strong></td>
+                    <td>{{ pre.solicitante_nome }}</td>
+                    <td>{{ pre.data_retirada.strftime('%d/%m/%Y') }}</td>
+                    <td>{{ pre.data_prevista_devolucao.strftime('%d/%m/%Y') }}</td>
+                    <td>{{ pre.criado_em.strftime('%d/%m/%Y %H:%M') }}</td>
+                    <td>
+                        {% if pre.status == 'pendente' %}<span class="badge badge-warning">Aguardando validação</span>
+                        {% elif pre.status == 'aprovado' %}<span class="badge badge-success">Aprovado</span>
+                        {% else %}<span class="badge badge-danger">Recusado</span>
+                            {% if pre.motivo_recusa %}<br><small class="text-gray-600">{{ pre.motivo_recusa }}</small>{% endif %}{% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="fas fa-clipboard-list fa-3x text-gray-300 mb-3"></i>
+            <h5 class="text-gray-800">Nenhum pré-cadastro enviado</h5>
+            <p class="text-gray-600 mb-0">Marque itens no acervo e peça o empréstimo.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

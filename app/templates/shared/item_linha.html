@@ -1,0 +1,67 @@
+{# Linha horizontal de um item (usada no Acervo e na página da coleção). #}
+{% macro item_linha(item, selecionavel=False, coluna_cor=None) %}
+{% set cor = coluna_cor or (item.colecao_id|cor_colecao) %}
+<div class="item-row">
+    {% if selecionavel %}
+    <div class="item-row-check">
+        {% if item.disponivel %}
+        <div class="custom-control custom-checkbox">
+            <input type="checkbox" class="custom-control-input item-check" id="item-{{ item.id }}"
+                   name="item_ids" value="{{ item.id }}" data-nome="{{ item.nome }}">
+            <label class="custom-control-label" for="item-{{ item.id }}" title="Selecionar para empréstimo"></label>
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <a class="item-row-thumb" href="{{ url_for('detalhe_item', item_id=item.id) }}" tabindex="-1" aria-hidden="true">
+        {% if item.imagem %}
+        <img src="{{ item.imagem|imagem_url }}" alt="">
+        {% else %}
+        <span class="item-row-inicial bg-gradient-{{ cor }}">{{ item.nome[:1]|upper }}</span>
+        {% endif %}
+    </a>
+
+    <div class="item-row-info">
+        <div class="item-row-titulo">
+            <a href="{{ url_for('detalhe_item', item_id=item.id) }}" class="font-weight-bold text-gray-800">{{ item.nome }}</a>
+            <span class="badge {% if item.disponivel %}badge-success{% else %}badge-danger{% endif %}">
+                {{ 'Disponível' if item.disponivel else 'Emprestado' }}
+            </span>
+        </div>
+        <div class="item-row-meta">
+            {{ item.colecao.nome }} · {{ item.categoria or 'Sem categoria' }} · {{ item.tipo or 'Tipo não informado' }}
+            · SKU: {{ item.codigo or '—' }} · Qtd: {{ item.quantidade }}
+        </div>
+        {% if item.descricao %}
+        <div class="item-row-desc">{{ item.descricao }}</div>
+        {% endif %}
+    </div>
+
+    <div class="item-row-acoes">
+        <a class="btn btn-sm btn-outline-primary" href="{{ url_for('detalhe_item', item_id=item.id) }}#historico"
+           title="Ver o histórico de empréstimos deste item">
+            <i class="fas fa-history fa-sm"></i> Histórico
+        </a>
+        {% if pode('editar_item') %}
+        <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('editar_item', item_id=item.id) }}">
+            <i class="fas fa-edit fa-sm"></i> Editar
+        </a>
+        {% endif %}
+        {% if pode('excluir_item') %}
+        <button type="button" class="btn btn-sm btn-outline-danger btn-excluir-item"
+                data-url="{{ url_for('excluir_item', item_id=item.id) }}"
+                data-nome="{{ item.nome }}" data-ativo="{{ 'sim' if not item.disponivel else 'nao' }}">
+            <i class="fas fa-trash fa-sm"></i> Excluir
+        </button>
+        {% endif %}
+    </div>
+</div>
+{% endmacro %}
+
+{# Formulário único de exclusão (fica fora de qualquer outro <form>). #}
+{% macro form_excluir_item() %}
+<form id="form-excluir-item" method="post" class="d-none">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+</form>
+{% endmacro %}

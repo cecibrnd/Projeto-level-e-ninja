@@ -1,0 +1,90 @@
+<ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+
+    <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ url_for('dashboard') }}">
+        <div class="sidebar-brand-icon"><img src="{{ url_for('static', filename='img/logo-level-branca.png') }}" alt="LEVEL" class="sidebar-logo"></div>
+        <div class="sidebar-brand-text mx-3">LEVEL &amp; NINJA</div>
+    </a>
+
+    <hr class="sidebar-divider my-0">
+
+    <li class="nav-item {% if request.endpoint == 'dashboard' %}active{% endif %}">
+        <a class="nav-link" href="{{ url_for('dashboard') }}">
+            <i class="fas fa-fw fa-tachometer-alt"></i><span>Dashboard</span>
+        </a>
+    </li>
+
+    <hr class="sidebar-divider">
+    <div class="sidebar-heading">Principal</div>
+
+    <li class="nav-item {% if request.endpoint in ['acervo', 'detalhe_item', 'excluir_item'] %}active{% endif %}">
+        <a class="nav-link" href="{{ url_for('acervo') }}">
+            <i class="fas fa-fw fa-boxes"></i><span>Acervo</span>
+        </a>
+    </li>
+    {% if pode('cadastrar_item') %}
+    <li class="nav-item {% if request.endpoint in ['cadastrar_item', 'editar_item'] %}active{% endif %}">
+        <a class="nav-link" href="{{ url_for('cadastrar_item') }}">
+            <i class="fas fa-fw fa-plus-circle"></i><span>Cadastrar item</span>
+        </a>
+    </li>
+    {% endif %}
+
+    <hr class="sidebar-divider">
+    <div class="sidebar-heading">Movimentação</div>
+
+    <li class="nav-item {% if request.endpoint == 'emprestimos' %}active{% endif %}">
+        <a class="nav-link" href="{{ url_for('emprestimos') }}">
+            <i class="fas fa-fw fa-exchange-alt"></i><span>Empréstimos</span>
+        </a>
+    </li>
+    {% if pode('notificacoes') %}
+    <li class="nav-item {% if request.endpoint == 'notificacoes' %}active{% endif %}">
+        <a class="nav-link" href="{{ url_for('notificacoes') }}">
+            <i class="fas fa-fw fa-bell"></i><span>Notificações</span>
+            {% if qtd_notificacoes %}<span class="badge badge-danger badge-pill ml-1">{{ qtd_notificacoes }}</span>{% endif %}
+        </a>
+    </li>
+    {% endif %}
+    {% if pode('meus_pre_cadastros') %}
+    <li class="nav-item {% if request.endpoint == 'meus_pre_cadastros' %}active{% endif %}">
+        <a class="nav-link" href="{{ url_for('meus_pre_cadastros') }}">
+            <i class="fas fa-fw fa-clipboard-list"></i><span>Meus pré-cadastros</span>
+        </a>
+    </li>
+    {% endif %}
+    {% if pode('relatorio_mensal') %}
+    <li class="nav-item {% if request.endpoint == 'relatorio_mensal' %}active{% endif %}">
+        <a class="nav-link" href="{{ url_for('relatorio_mensal') }}">
+            <i class="fas fa-fw fa-chart-bar"></i><span>Relatório mensal</span>
+        </a>
+    </li>
+    {% endif %}
+    {% if pode('solicitantes') %}
+    <li class="nav-item {% if request.endpoint == 'solicitantes' %}active{% endif %}">
+        <a class="nav-link" href="{{ url_for('solicitantes') }}">
+            <i class="fas fa-fw fa-user-friends"></i><span>Solicitantes</span>
+        </a>
+    </li>
+    {% endif %}
+
+    <hr class="sidebar-divider">
+    <div class="sidebar-heading">Gestão</div>
+
+    <li class="nav-item {% if request.endpoint in ['colecoes', 'detalhe_colecao', 'nova_colecao'] %}active{% endif %}">
+        <a class="nav-link" href="{{ url_for('colecoes') }}">
+            <i class="fas fa-fw fa-layer-group"></i><span>Coleções</span>
+        </a>
+    </li>
+    {% if pode('usuarios') %}
+    <li class="nav-item {% if request.endpoint == 'usuarios' %}active{% endif %}">
+        <a class="nav-link" href="{{ url_for('usuarios') }}">
+            <i class="fas fa-fw fa-user-cog"></i><span>Usuários</span>
+        </a>
+    </li>
+    {% endif %}
+
+    <hr class="sidebar-divider d-none d-md-block">
+    <div class="text-center d-none d-md-inline">
+        <button class="rounded-circle border-0" id="sidebarToggle"></button>
+    </div>
+</ul>

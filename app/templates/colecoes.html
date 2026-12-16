@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Coleções | LEVEL &amp; NINJA{% endblock %}
+{% block content %}
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <div>
+        <h1 class="h3 mb-0 text-gray-800">Coleções</h1>
+        <p class="mb-0 text-gray-600">Organize o acervo por coleção.</p>
+    </div>
+    {% if pode('nova_colecao') %}<a class="btn btn-primary shadow-sm" href="{{ url_for('nova_colecao') }}">
+        <i class="fas fa-plus fa-sm text-white-50"></i> Nova coleção
+    </a>{% endif %}
+</div>
+
+<div class="row">
+    {% for c in colecoes %}
+    {% set cor = c.id|cor_colecao %}
+    <div class="col-lg-4 mb-4">
+        <div class="card border-left-{{ cor }} shadow h-100 card-colecao">
+            <div class="card-body">
+                <h5 class="font-weight-bold text-gray-800">
+                    <a class="text-gray-800 stretched-link" href="{{ url_for('detalhe_colecao', colecao_id=c.id) }}">{{ c.nome }}</a>
+                </h5>
+                <p class="text-gray-700">{{ c.descricao or 'Sem descrição.' }}</p>
+                <span class="badge badge-{{ cor }}">{{ 'Coleção ativa' if c.ativa else 'Inativa' }}</span>
+                <span class="small ml-2 text-{{ cor }}">{{ c.itens|length }} item(ns) · ver coleção →</span>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12">
+        <div class="card shadow">
+            <div class="card-body text-center py-5">
+                <i class="fas fa-layer-group fa-3x text-gray-300 mb-3"></i>
+                <h5 class="text-gray-800">Nenhuma coleção criada</h5>
+                <p class="text-gray-600 mb-0">Clique em "Nova coleção" para começar.</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

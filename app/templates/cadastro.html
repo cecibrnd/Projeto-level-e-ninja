@@ -1,0 +1,67 @@
+{% extends 'auth_base.html' %}
+{% block title %}Criar conta{% endblock %}
+
+{% block card %}
+<h1>Criar sua conta</h1>
+
+<form method="post" novalidate>
+    {{ form.hidden_tag() }}
+
+    <div class="campo">
+        <label class="campo-label" for="{{ form.nome.id }}"><i class="far fa-user"></i> Nome</label>
+        <div class="campo-wrap">
+            {{ form.nome(class="form-control" + (" is-invalid" if form.nome.errors else ""),
+                         placeholder="Digite seu nome", autofocus=true, autocomplete="name") }}
+        </div>
+        {% for erro in form.nome.errors %}<span class="erro">{{ erro }}</span>{% endfor %}
+    </div>
+
+    <div class="campo">
+        <label class="campo-label" for="{{ form.email.id }}"><i class="far fa-envelope"></i> E-mail</label>
+        <div class="campo-wrap">
+            {{ form.email(class="form-control" + (" is-invalid" if form.email.errors else ""),
+                          placeholder="Digite seu e-mail", autocomplete="username") }}
+        </div>
+        {% for erro in form.email.errors %}<span class="erro">{{ erro }}</span>{% endfor %}
+    </div>
+
+    <div class="campo">
+        <label class="campo-label" for="{{ form.nivel.id }}"><i class="fas fa-user-tag"></i> Tipo de acesso</label>
+        <div class="campo-wrap">
+            {{ form.nivel(class="form-control" + (" is-invalid" if form.nivel.errors else "")) }}
+        </div>
+        {% for erro in form.nivel.errors %}<span class="erro">{{ erro }}</span>{% endfor %}
+        <small class="text-muted d-block mt-1">Bolsista e Professor precisam ser aprovados por um professor.</small>
+    </div>
+
+    <div class="campo">
+        <label class="campo-label" for="{{ form.senha.id }}"><i class="fas fa-lock"></i> Senha</label>
+        <div class="campo-wrap">
+            {{ form.senha(class="form-control senha-input" + (" is-invalid" if form.senha.errors else ""),
+                          placeholder="Mínimo de 8 caracteres", autocomplete="new-password") }}
+            <button type="button" class="toggle-senha" data-target="{{ form.senha.id }}" aria-label="Mostrar ou ocultar a senha">
+                <i class="fas fa-eye-slash"></i>
+            </button>
+        </div>
+        {% for erro in form.senha.errors %}<span class="erro">{{ erro }}</span>{% endfor %}
+    </div>
+
+    <div class="campo">
+        <label class="campo-label" for="{{ form.confirmar_senha.id }}"><i class="fas fa-lock"></i> Confirmar senha</label>
+        <div class="campo-wrap">
+            {{ form.confirmar_senha(class="form-control senha-input" + (" is-invalid" if form.confirmar_senha.errors else ""),
+                                    placeholder="Repita a senha", autocomplete="new-password") }}
+            <button type="button" class="toggle-senha" data-target="{{ form.confirmar_senha.id }}" aria-label="Mostrar ou ocultar a senha">
+                <i class="fas fa-eye-slash"></i>
+            </button>
+        </div>
+        {% for erro in form.confirmar_senha.errors %}<span class="erro">{{ erro }}</span>{% endfor %}
+    </div>
+
+    <button type="submit" class="btn-entrar mt-4">Criar conta</button>
+</form>
+
+<div class="separador">
+    <a href="{{ url_for('login') }}"><i class="fas fa-arrow-left fa-sm"></i> Já tenho conta · Entrar</a>
+</div>
+{% endblock %}

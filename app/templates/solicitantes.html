@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Solicitantes · LEVEL &amp; NINJA{% endblock %}
+{% block content %}
+<div class="mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Solicitantes</h1>
+    <p class="mb-0 text-gray-600">Pessoas que já pegaram itens, conforme informado no registro de empréstimo.</p>
+</div>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3"><h6 class="m-0 font-weight-bold text-primary">Quem já pegou itens ({{ solicitantes|length }})</h6></div>
+    <div class="card-body">
+        {% if solicitantes %}
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover mb-0">
+                <thead><tr><th>Nome</th><th>Itens pegos</th><th>Empréstimos</th><th>Em aberto</th><th>Último empréstimo</th></tr></thead>
+                <tbody>
+                {% for s in solicitantes %}
+                    <tr>
+                        <td><strong>{{ s.nome }}</strong></td>
+                        <td>{{ s.itens|join(', ') }}</td>
+                        <td>{{ s.total }}</td>
+                        <td>
+                            {% if s.em_aberto %}<span class="badge badge-primary">{{ s.em_aberto }}</span>
+                            {% else %}—{% endif %}
+                        </td>
+                        <td class="text-nowrap">{{ s.ultimo.strftime('%d/%m/%Y') }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="fas fa-user-friends fa-3x text-gray-300 mb-3"></i>
+            <h5 class="text-gray-800">Ninguém pegou itens ainda</h5>
+            <p class="text-gray-600 mb-0">Quem pegar um item aparecerá aqui depois do registro do empréstimo.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

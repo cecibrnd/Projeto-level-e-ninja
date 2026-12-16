@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>{% block title %}Entrar{% endblock %} · LEVEL &amp; NINJA</title>
+
+    <link href="{{ url_for('static', filename='vendor/fontawesome-free/css/all.min.css') }}" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400,600,700,800,900" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/sb-admin-2.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/login.css') }}" rel="stylesheet">
+</head>
+<body class="login-page">
+<div class="login-split">
+
+    <!-- Lado esquerdo: marca e ilustração -->
+    <aside class="login-brand" aria-hidden="true">
+        <div class="brand-content">
+            <div class="brand-logo">
+                <img src="{{ url_for('static', filename='img/logo-level-branca.png') }}" alt="" class="logo-cubes">
+                <span class="logo-divider"></span>
+                <p class="logo-text">LEVEL &amp;<br>NINJA</p>
+            </div>
+            <p class="brand-tagline">Gerencie, organize e empreste com facilidade!</p>
+        </div>
+
+        <div class="brand-art">
+            <span class="art-bg"></span>
+            <i class="fas fa-star art-spark s1"></i>
+            <i class="fas fa-star art-spark s2"></i>
+            <i class="fas fa-film art-film"></i>
+            <i class="fas fa-compact-disc art-disc"></i>
+            <i class="fas fa-gamepad art-pad-top"></i>
+            <i class="fas fa-headphones art-phones"></i>
+            <i class="fas fa-gamepad art-pad-main"></i>
+
+            <!-- notebook -->
+            <svg class="art-laptop" viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="30,8 190,24 178,118 22,104" fill="#4a62d8" stroke="#6f86f0" stroke-width="4" stroke-linejoin="round"/>
+                <polygon points="2,112 190,128 214,142 20,136" fill="#2b3fa6"/>
+                <g fill="#c7d2ff" transform="translate(88 40)">
+                    <polygon points="22,0 40,9 22,18 4,9" fill="#e4e9ff"/>
+                    <polygon points="4,9 22,18 22,38 4,29" fill="#9fb0ff"/>
+                    <polygon points="40,9 22,18 22,38 40,29" fill="#7f93f5"/>
+                </g>
+            </svg>
+
+            <!-- pilha de livros -->
+            <svg class="art-books" viewBox="0 0 150 90" xmlns="http://www.w3.org/2000/svg">
+                <rect x="14" y="48" width="130" height="30" rx="4" fill="#3550c8"/>
+                <rect x="22" y="54" width="118" height="12" rx="2" fill="#e8ecff"/>
+                <rect x="4" y="18" width="116" height="30" rx="4" fill="#2b44b8"/>
+                <rect x="12" y="24" width="104" height="12" rx="2" fill="#f1f3ff"/>
+            </svg>
+        </div>
+
+        <svg class="brand-wave" viewBox="0 0 100 1000" preserveAspectRatio="none">
+            <path d="M100 0 V1000 H38 C70 840 -6 700 28 520 C58 360 6 200 46 0 Z"/>
+        </svg>
+    </aside>
+
+    <!-- Lado direito: cartão (login ou cadastro) -->
+    <main class="login-form-side">
+        <div class="brand-mobile"><img src="{{ url_for('static', filename='img/logo-level-branca.png') }}" alt=""> LEVEL &amp; NINJA</div>
+
+        <div class="login-card">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Fechar">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            {% block card %}{% endblock %}
+        </div>
+    </main>
+</div>
+
+{% block modais %}{% endblock %}
+
+<script src="{{ url_for('static', filename='vendor/jquery/jquery.min.js') }}"></script>
+<script src="{{ url_for('static', filename='vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+<script>
+    // Botões de mostrar/ocultar senha (data-target = id do campo)
+    document.querySelectorAll(".toggle-senha").forEach(function (botao) {
+        botao.addEventListener("click", function () {
+            var campo = document.getElementById(botao.dataset.target);
+            var mostrar = campo.type === "password";
+            campo.type = mostrar ? "text" : "password";
+            botao.querySelector("i").className = mostrar ? "fas fa-eye" : "fas fa-eye-slash";
+        });
+    });
+</script>
+</body>
+</html>

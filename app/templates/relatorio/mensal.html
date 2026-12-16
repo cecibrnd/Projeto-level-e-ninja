@@ -1,0 +1,146 @@
+{% extends 'base.html' %}
+{% block title %}Relatório mensal · LEVEL &amp; NINJA{% endblock %}
+{% block content %}
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <div>
+        <h1 class="h3 mb-0 text-gray-800">Relatório de movimentação mensal</h1>
+        <p class="mb-0 text-gray-600">Saídas e devoluções de itens do acervo em cada mês.</p>
+    </div>
+</div>
+
+<!-- Seletor de mês -->
+<div class="card shadow mb-4">
+    <div class="card-body py-3 d-flex flex-wrap align-items-center justify-content-between">
+        <a class="btn btn-sm btn-light" href="{{ url_for('relatorio_mensal', mes=r.anterior) }}">
+            <i class="fas fa-chevron-left fa-sm"></i> Mês anterior
+        </a>
+        <form method="get" class="form-inline my-2 my-sm-0">
+            <label class="mr-2 text-gray-700" for="mes">Mês:</label>
+            <input type="month" id="mes" name="mes" class="form-control form-control-sm mr-2" value="{{ r.chave }}" required>
+            <button class="btn btn-sm btn-dark">Ver</button>
+        </form>
+        {% if r.proximo %}
+        <a class="btn btn-sm btn-light" href="{{ url_for('relatorio_mensal', mes=r.proximo) }}">
+            Próximo mês <i class="fas fa-chevron-right fa-sm"></i>
+        </a>
+        {% else %}
+        <span class="btn btn-sm btn-light disabled">Próximo mês <i class="fas fa-chevron-right fa-sm"></i></span>
+        {% endif %}
+    </div>
+</div>
+
+<h2 class="h4 text-gray-800 mb-3">{{ r.titulo }}</h2>
+
+<div class="row">
+    {% set cards = [
+        ('Saídas no mês', r.total_saidas, 'primary', 'fa-sign-out-alt'),
+        ('Devoluções no mês', r.total_devolucoes, 'success', 'fa-undo'),
+        ('Em aberto no fim do mês', r.em_aberto, 'warning', 'fa-hourglass-half'),
+        ('Em atraso', r.atrasados, 'danger', 'fa-exclamation-triangle'),
+    ] %}
+    {% for titulo, valor, cor, icone in cards %}
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-left-{{ cor }} shadow h-100 py-2">
+            <div class="card-body">
+                <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                        <div class="text-xs font-weight-bold text-{{ cor }} text-uppercase mb-1">{{ titulo }}</div>
+                        <div class="h5 mb-0 font-weight-bold text-gray-800">{{ valor }}</div>
+                    </div>
+                    <div class="col-auto"><i class="fas {{ icone }} fa-2x text-gray-300"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="row">
+    <div class="col-lg-8 mb-4">
+        <div class="card shadow h-100">
+            <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                <h6 class="m-0 font-weight-bold text-primary">Movimentação por dia</h6>
+                <small class="text-gray-600">
+                    <span class="legenda-barra saida"></span> Saídas
+                    <span class="legenda-barra devolucao ml-2"></span> Devoluções
+                </small>
+            </div>
+            <div class="card-body">
+                {% if r.total_saidas or r.total_devolucoes %}
+                <div class="grafico-dias" role="img" aria-label="Saídas e devoluções por dia">
+                    {% for d in r.por_dia %}
+                    <div class="grafico-dia" title="Dia {{ d.dia }}: {{ d.saidas }} saída(s), {{ d.devolucoes }} devolução(ões)">
+                        <div class="grafico-barras">
+                            <span class="barra saida" style="height: {{ d.pct_saidas }}%"></span>
+                            <span class="barra devolucao" style="height: {{ d.pct_devolucoes }}%"></span>
+                        </div>
+                        <small>{{ d.dia }}</small>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="text-center text-gray-600 py-4 mb-0">Nenhuma movimentação neste mês.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4 mb-4">
+        <div class="card shadow h-100">
+            <div class="card-header py-3"><h6 class="m-0 font-weight-bold text-primary">Resumo do mês</h6></div>
+            <div class="card-body small">
+                <p class="mb-2"><strong>{{ r.itens_diferentes }}</strong> item(ns) diferente(s) emprestado(s).</p>
+
+                <div class="text-gray-600 mt-3 mb-1">Por coleção (saídas)</div>
+                {% for nome, qtd in r.por_colecao %}
+                    <div class="d-flex justify-content-between"><span>{{ nome }}</span><strong>{{ qtd }}</strong></div>
+                {% else %}<div class="text-gray-500">—</div>{% endfor %}
+
+                <div class="text-gray-600 mt-3 mb-1">Itens mais emprestados</div>
+                {% for nome, qtd in r.mais_emprestados %}
+                    <div class="d-flex justify-content-between"><span>{{ nome }}</span><strong>{{ qtd }}×</strong></div>
+                {% else %}<div class="text-gray-500">—</div>{% endfor %}
+
+                <div class="text-gray-600 mt-3 mb-1">Quem mais pegou itens</div>
+                {% for nome, qtd in r.solicitantes %}
+                    <div class="d-flex justify-content-between"><span>{{ nome }}</span><strong>{{ qtd }}×</strong></div>
+                {% else %}<div class="text-gray-500">—</div>{% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">Movimentações do mês ({{ r.movimentos|length }})</h6>
+    </div>
+    <div class="card-body">
+        {% if r.movimentos %}
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover table-sm mb-0">
+                <thead>
+                    <tr><th>Data</th><th>Movimento</th><th>Item</th><th>Solicitante</th><th>Operador</th><th>Prevista</th></tr>
+                </thead>
+                <tbody>
+                {% for data, _ordem, tipo, e in r.movimentos %}
+                    <tr>
+                        <td class="text-nowrap">{{ data.strftime('%d/%m/%Y') }}</td>
+                        <td>
+                            {% if tipo == 'Saída' %}<span class="badge badge-primary">Saída</span>
+                            {% else %}<span class="badge badge-success">Devolução</span>{% endif %}
+                        </td>
+                        <td><strong>{{ e.item.nome }}</strong><br><small class="text-gray-600">{{ e.item.colecao.nome }}</small></td>
+                        <td>{{ e.solicitante_nome }}</td>
+                        <td>{{ e.operador_nome }}</td>
+                        <td class="text-nowrap">{{ e.data_prevista_devolucao.strftime('%d/%m/%Y') }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="text-center text-gray-600 py-4 mb-0">Nenhum registro neste mês.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

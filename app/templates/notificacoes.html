@@ -1,0 +1,157 @@
+{% extends 'base.html' %}
+{% block title %}Notificações · LEVEL &amp; NINJA{% endblock %}
+{% block content %}
+<div class="mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Notificações</h1>
+    <p class="mb-0 text-gray-600">Pré-cadastros de empréstimo feitos por voluntários aguardando a sua validação.</p>
+</div>
+
+{% if current_user.eh_professor %}
+<div class="card shadow mb-4 border-left-warning">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-warning"><i class="fas fa-user-check fa-sm"></i> Pedidos de acesso ({{ acessos|length }})</h6>
+    </div>
+    <div class="card-body">
+        {% if acessos %}
+        <div class="table-responsive">
+            <table class="table table-bordered mb-0">
+                <thead><tr><th>Nome</th><th>E-mail</th><th>Acesso pedido</th><th>Ação</th></tr></thead>
+                <tbody>
+                {% for u in acessos %}
+                <tr>
+                    <td>{{ u.nome }}</td>
+                    <td>{{ u.email }}</td>
+                    <td><span class="badge badge-info">{{ NOMES_NIVEL.get(u.nivel_solicitado, u.nivel_solicitado) }}</span></td>
+                    <td class="text-nowrap">
+                        <form method="post" action="{{ url_for('aprovar_acesso', usuario_id=u.id) }}" class="d-inline">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button class="btn btn-sm btn-success"><i class="fas fa-check fa-sm"></i> Aprovar</button>
+                        </form>
+                        <form method="post" action="{{ url_for('recusar_acesso', usuario_id=u.id) }}" class="d-inline">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button class="btn btn-sm btn-outline-danger"><i class="fas fa-times fa-sm"></i> Recusar</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="text-gray-600 mb-0">Nenhum pedido de acesso pendente.</p>
+        {% endif %}
+    </div>
+</div>
+{% endif %}
+
+<div class="card shadow mb-4 border-left-primary">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary"><i class="fas fa-clipboard-check fa-sm"></i> Pré-cadastros de empréstimo ({{ pendentes|length }})</h6>
+    </div>
+    <div class="card-body">
+        {% if pendentes %}
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover mb-0">
+                <thead><tr><th>Item</th><th>Quem vai pegar</th><th>Enviado por</th><th>Retirada</th><th>Devolução</th><th>Enviado em</th><th>Ação</th></tr></thead>
+                <tbody>
+                {% for pre in pendentes %}
+                <tr>
+                    <td><strong>{{ pre.item.nome }}</strong><br><small class="text-gray-600">{{ pre.item.colecao.nome }}</small>
+                        {% if not pre.item.disponivel %}<br><span class="badge badge-danger">Item emprestado</span>{% endif %}</td>
+                    <td>{{ pre.solicitante_nome }}</td>
+                    <td>{{ pre.criado_por.nome }}</td>
+                    <td>{{ pre.data_retirada.strftime('%d/%m/%Y') }}</td>
+                    <td>{{ pre.data_prevista_devolucao.strftime('%d/%m/%Y') }}</td>
+                    <td>{{ pre.criado_em.strftime('%d/%m/%Y %H:%M') }}</td>
+                    <td class="text-nowrap">
+                        <form method="post" action="{{ url_for('aprovar_pre_cadastro', pre_id=pre.id) }}" class="d-inline">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button class="btn btn-sm btn-success"><i class="fas fa-check fa-sm"></i> Aprovar</button>
+                        </form>
+                        <button type="button" class="btn btn-sm btn-outline-danger btn-recusar"
+                                data-url="{{ url_for('recusar_pre_cadastro', pre_id=pre.id) }}"
+                                data-item="{{ pre.item.nome }}">
+                            <i class="fas fa-times fa-sm"></i> Recusar
+                        </button>
+                    </td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-4">
+            <i class="fas fa-bell-slash fa-3x text-gray-300 mb-3"></i>
+            <h5 class="text-gray-800">Nenhum pré-cadastro aguardando</h5>
+            <p class="text-gray-600 mb-0">Quando um voluntário pedir um empréstimo, ele aparecerá aqui.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="card shadow mb-4">
+    <div class="card-header py-3"><h6 class="m-0 font-weight-bold text-secondary">Últimas decisões</h6></div>
+    <div class="card-body">
+        {% if recentes %}
+        <div class="table-responsive">
+            <table class="table table-sm table-bordered mb-0">
+                <thead><tr><th>Item</th><th>Quem vai pegar</th><th>Enviado por</th><th>Resultado</th><th>Decidido por</th><th>Em</th></tr></thead>
+                <tbody>
+                {% for pre in recentes %}
+                <tr>
+                    <td>{{ pre.item.nome }}</td>
+                    <td>{{ pre.solicitante_nome }}</td>
+                    <td>{{ pre.criado_por.nome }}</td>
+                    <td>
+                        {% if pre.status == 'aprovado' %}<span class="badge badge-success">Aprovado</span>
+                        {% else %}<span class="badge badge-danger">Recusado</span>{% endif %}
+                        {% if pre.motivo_recusa %}<br><small class="text-gray-600">{{ pre.motivo_recusa }}</small>{% endif %}
+                    </td>
+                    <td>{{ pre.decidido_por.nome if pre.decidido_por else '—' }}</td>
+                    <td>{{ pre.decidido_em.strftime('%d/%m/%Y %H:%M') if pre.decidido_em else '—' }}</td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="text-gray-600 mb-0">Nenhuma decisão registrada ainda.</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Modal de recusa (motivo opcional) -->
+<div class="modal fade" id="modalRecusar" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <form method="post" class="modal-content" id="form-recusar">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="modal-header">
+                <h5 class="modal-title">Recusar pré-cadastro</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Fechar"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-2">Item: <strong id="recusar-item"></strong></p>
+                <label for="motivo" class="small font-weight-bold">Motivo (opcional)</label>
+                <input type="text" name="motivo" id="motivo" maxlength="255" class="form-control" autocomplete="off">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-dismiss="modal">Cancelar</button>
+                <button type="submit" class="btn btn-danger">Recusar</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.querySelectorAll(".btn-recusar").forEach(function (b) {
+        b.addEventListener("click", function () {
+            document.getElementById("form-recusar").action = b.dataset.url;
+            document.getElementById("recusar-item").textContent = b.dataset.item;
+            document.getElementById("motivo").value = "";
+            $("#modalRecusar").modal("show");
+        });
+    });
+</script>
+{% endblock %}
