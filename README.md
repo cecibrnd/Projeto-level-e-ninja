@@ -4,6 +4,19 @@ Sistema web para gerenciamento do acervo LEVEL e NINJA: itens, coleções, empr�
 
 Site online: https://projeto-level-e-ninja.vercel.app
 
+Tecnologias
+
+- `Python;`
+- `Flask;`
+- `Flask-Login;`
+- `Flask-WTF e WTForms;`
+- `Flask-SQLAlchemy e SQLAlchemy;`
+- `Flask-Migrate (Alembic);`
+- `PostgreSQL (Supabase) em produção e SQLite no desenvolvimento local;`
+- `Supabase Storage (imagens dos itens);`
+- `Vercel (publicação do site);`
+- `Bootstrap/SB Admin 2, CSS e JavaScript.`
+
 ## Estrutura
 
 ```text
