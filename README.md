@@ -35,6 +35,7 @@ Projeto-level-e-ninja/
 2. Ative o ambiente virtual:
 
 ```powershell
+python -m venv venv
 .\venv\Scripts\activate.bat
 ```
 
