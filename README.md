@@ -7,17 +7,22 @@ Site online: https://projeto-level-e-ninja.vercel.app
 ## Estrutura
 
 ```text
-LEVEL_Board/
+Projeto-level-e-ninja/
 ├── app/
 │   ├── forms/
 │   ├── models/
 │   ├── services/
-│   ├── static/
-│   │   ├── css/
-│   │   └── js/
 │   ├── templates/
+│   ├── constants.py
 │   ├── __init__.py
 │   └── routes.py
+├── migrations/
+├── public/
+│   └── static/
+│       ├── css/
+│       ├── js/
+│       └── img/
+├── tests/
 ├── config.py
 ├── requirements.txt
 ├── run.py
