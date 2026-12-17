@@ -45,9 +45,20 @@ python -m venv venv
 pip install -r requirements.txt
 ```
 
-4. Confira o usuário, a senha e o nome do banco no `config.py`.
+4. Crie o arquivo .env na raiz do projeto (ele não vai para o GitHub):
+```
+SECRET_KEY=troque-por-uma-chave-secreta
+CURRENT_DATABASE=sqlite
+```
+Para usar o Supabase, use CURRENT_DATABASE=postgresql e preencha DB_USERNAME, DB_PASSWORD, DB_HOST, DB_PORT, DB_NAME, SUPABASE_URL, SUPABASE_SERVICE_KEY e SUPABASE_BUCKET.
 
-5. Inicie o sistema:
+5. Crie as tabelas e as coleções padrão (só na primeira vez):
+```
+flask db upgrade
+flask seed
+```
+
+6. Inicie o sistema:
 
 ```powershell
 flask run
