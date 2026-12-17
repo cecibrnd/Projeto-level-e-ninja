@@ -1,6 +1,8 @@
 # LEVEL & NINJA
 
-Sistema web para gerenciamento do acervo LEVEL e NINJA.
+Sistema web para gerenciamento do acervo LEVEL e NINJA: itens, coleções, empréstimos e devoluções, com níveis de acesso (professor, bolsista e voluntário).
+
+Site online: https://projeto-level-e-ninja.vercel.app
 
 ## Estrutura
 
