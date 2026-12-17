@@ -17,12 +17,6 @@ Site online: https://projeto-level-e-ninja.vercel.app
 - Vercel (publicação do site);
 - Bootstrap/SB Admin 2, CSS e JavaScript.
 
-## Usuário de teste
-
-| Perfil | E-mail | Senha |
-|---|---|---|
-| Professor | `cecilia.456869@gmail.com` | `123456987` |
-
 
 ## Estrutura
 
@@ -52,14 +46,14 @@ Projeto-level-e-ninja/
 ## Para executar
 
 1. Abra o PowerShell na pasta do projeto.
-2. Ative o ambiente virtual:
+2. Crie e ative o ambiente virtual:
 
 ```powershell
 python -m venv venv
 .\venv\Scripts\activate.bat
 ```
 
-3. Instale as dependências, se necessário:
+3. Instale as dependências:
 
 ```powershell
 pip install -r requirements.txt
