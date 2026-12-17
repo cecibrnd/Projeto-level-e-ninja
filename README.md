@@ -6,7 +6,7 @@ Site online: https://projeto-level-e-ninja.vercel.app
 
 Tecnologias
 
-- `Python;`
+- `Python;
 - `Flask;`
 - `Flask-Login;`
 - `Flask-WTF e WTForms;`
